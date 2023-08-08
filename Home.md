@@ -5,7 +5,7 @@ Para atender aos requisitos de RPM e uptime do projeto, foi construída uma arqu
 
 ## Recursos utilizados
 ### Lambdas
-As funções AWS Lambda são capazes de suportar um alto número de requisições a um custo muito baixo. 
+As funções AWS Lambda são capazes de suportar um alto número de requisições a um custo muito baixo.
 
 A desvantagem é que em grandes aplicações o gerenciamento desses recursos na AWS pode ser complexo, já que cada endpoint da aplicação equivale a uma função Lambda, porém o uso do framework Serverless abstrai essa complexidade através do comando CLI para deploy.
 
