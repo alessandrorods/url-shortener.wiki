@@ -12,9 +12,10 @@ A desvantagem é que em grandes aplicações o gerenciamento desses recursos na 
 **Alternativas**
 Em alternativa à AWS Lambda, poderia ser utilizados vários outros recursos da AWS:
 - **Cluster EC2 com Auto-Scalling Group**:
-* * dissertar...
-- **AWS Elastic Container Service**: disserte...
-- *Kubernetes*: disserte...
+  - Uma alternativa às funções Lambda da AWS poderia ser o uso de máquinas virtuais EC2 da AWS,
+
+- **AWS ECS (Elastic Container Service)**:
+  - A conteinerização da aplicação também pode ser uma boa opção, a AWS ofere o ECS que é um serviço de orquestração de contêineres com auto scalling e 
 
 ### Banco de Dados
 DynamoDB é um serviço de banco de dados gerenciado que oferece suporte a altos números de requisições por minuto, com escalabilidade horizontal... 
