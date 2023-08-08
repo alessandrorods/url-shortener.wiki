@@ -1,9 +1,11 @@
-Para atender aos requisitos de RPM e uptime do projeto, foi construída uma arquitetura baseada, principalmente em recursos Serverless, altamente escaláveis e capazes de suportar um alto número de requisições por minuto.
+The URL Shortener is a REST API designed to support high RPM volume with a serverless based architecture. On these documentation we will see all details about these architecture.
 
-## Visão geral
-![Diagrama geral da arquitetura](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram.png)
+## Overview
+![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram.png)
+The entry-point of these architecture is 
 
-## Recursos utilizados
+All achitecture was designed based on AWS cloud.
+
 ### Lambdas
 As funções AWS Lambda são capazes de suportar um alto número de requisições a um custo muito baixo.
 
