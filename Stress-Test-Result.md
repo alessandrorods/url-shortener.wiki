@@ -11,7 +11,7 @@ A StressTest will be performed in the current API implantation using Locust and 
 - Just the shortUrl (generate a new short url) endpoint was tested, because the GET endpoint will redirect the stress test to destination
 
 # Test main keys
-- Peak of 509 requests per second (~30.000 RPM)
-- 0% error rate
-- 85487 in 4 minutes
-- 100% of users was spawned
+- Peak of **509** requests per second (~30.000 RPM)
+- **0%** error rate
+- **85.487** requests done in 4 minutes
+- **100%** of users was spawned
