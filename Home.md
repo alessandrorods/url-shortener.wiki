@@ -24,10 +24,10 @@ A additional Lambda function also exists to consume asynchronous business metric
 
 **Lambda Alternative**
 
-A alternative to serverless approach is the use of a EC2 cluster with auto-scalling. Is these case we need use a Load Balancer to distribute the requests into replicas.
-The main change is the change of Lambdas to EC2 Cluster, all another architecture points keep same. Also be used a container solution like Kubernetes or AWS ECS.
+A alternative to serverless approach is the use of a EC2 cluster with auto-scalling. Is these case we need to use a Load Balancer to distribute the requests into replicas.
+The main change is the use EC2 Cluster in place of Lambdas, all another architecture points keep same. Also can be used a container solution like Kubernetes or AWS ECS.
 
-The architecture to this solution is below:
+This part of architecture will look like the example bellow when using EC2 instances:
 
 ![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-hosted.png)
 
@@ -44,7 +44,7 @@ REDIS is a in-memory Key-Value database and can retrieve data with a very low la
 **DynamoDB Alternative:** In alternative to DynamoDB a relational database running into a RDS Aurora instance was be a good option to use. RDS Aurora can horizontal scale database deploying new read replicas and managing overload.
 The Short Id generate for the URL can be used as `PRIMARY KEY` into a relational database and a `INDEX` into ShortId column can help to retrieve the URL data very fast.
 
-**CAP Theorem on the database choice:** DynamoDB offer Availabillity and Partition-Tolerance, while MySQL offer Availabillity and Consistence. The Availabillity attribute was a criteria into database choice to granteen support to high RPM volume and uptime rate.
+**CAP Theorem on the database choice:** DynamoDB offer Availabillity and Partition-Tolerance, while MySQL offer Availabillity and Consistence. The Availabillity attribute was a criteria into database choice to grantee support to high RPM volume and uptime rate.
 
 ### Authentication
 ![Achitecture authentication diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-authentication.png)
