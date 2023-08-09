@@ -13,4 +13,4 @@ A StressTest will be performed in the current API implantation using Locust and 
 - 85487 in 4 minutes
 - 100% of users was spawned
 
-For more detailed overview see theese [Full Stress Test report](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/stress-test-report.html)
+For more detailed overview see theese [Full Stress Test report](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/stress-test-report.html)
