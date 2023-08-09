@@ -19,7 +19,11 @@ The application have 5 main HTTP endpoints:
 - auth *(not implemented)*: to authentication and get JWT token
 - usage-metrics *(not implemented)*: serve usage business metrics (as timeseries data with number of clicks per time)
 
-A additional Lambda function also exists to consume asynchronous business metrics (link clicks) and put into a database see [Usage Metrics (business metrics)](#).
+A additional Lambda function also exists to consume asynchronous business metrics (link clicks) and put into a database see [Usage Metrics (business metrics)](#usage-metrics-business-metrics).
+
+**Lambda Alternative**
+
+For lambda alternative a EC2 cluster with auto-scalling can be a good option.
 
 ### Database and Caching
 DynamoDB is a AWS database managed service extremelly scalable and robust that can support milliions of requests, working with concurrency and scalling easily. The database store a serialized JSON payload into a Key-Value dataset and the Short Id generate from the API is used as Key. This approach can optimize consulting and fast retrieve the destination URL data.
