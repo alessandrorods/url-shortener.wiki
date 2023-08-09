@@ -19,7 +19,7 @@ The application have 5 main HTTP endpoints:
 - auth *(not implemented)*: to authentication and get JWT token
 - usage-metrics *(not implemented)*: serve usage business metrics (as timeseries data with number of clicks per time)
 
-A additional Lambda function also exists to consume asynchronous business metrics (like link clicks) and put into database.
+A additional Lambda function also exists to consume asynchronous business metrics (link clicks) and put into a database see [Usage Metrics (business metrics)](#).
 
 ### Database and Caching
 DynamoDB is a AWS database managed service extremelly scalable and robust that can support milliions of requests, working with concurrency and scalling easily. The database store a serialized JSON payload into a Key-Value dataset and the Short Id generate from the API is used as Key. This approach can optimize consulting and fast retrieve the destination URL data.
@@ -27,16 +27,17 @@ DynamoDB is a AWS database managed service extremelly scalable and robust that c
 Upfront the DynamoDB have a Cache running a REDIS cluster with AWS ElastiCache service.
 REDIS is a in-memory Key-Value database and can retrieve data with a very low latency.
 
-**High Cost Preventing**
-REDIS is a very expensive recurse, so is extremely important set a TTL (time-to-leave) policy to remove data from the memory after determined time.
-These application uses *last-used* policy to keep in cache only URLs that will be created, updated or used in the last 1 hour.
+**High Cost Preventing:** REDIS is a very expensive recurse, so is extremely important set a TTL (time-to-leave) policy to remove data from the memory after determined time. These application uses *last-used* policy to keep in cache only URLs that will be created, updated or used in the last 1 hour.
 
-**DynamoDB Alternative**
-In alternative to DynamoDB a relational database running into a RDS Aurora instance was be a good option to use. RDS Aurora can horizontal scale database deploying new read replicas and managing overload.
+**DynamoDB Alternative:** In alternative to DynamoDB a relational database running into a RDS Aurora instance was be a good option to use. RDS Aurora can horizontal scale database deploying new read replicas and managing overload.
 The Short Id generate for the URL can be used as `PRIMARY KEY` into a relational database and a `INDEX` into ShortId column can help to retrieve the URL data very fast.
 
-**CAP Theorem on the database choice**
-DynamoDB offer Availabillity and Partition-Tolerance, while MySQL offer Availabillity and Consistence. The Availabillity attribute was a criteria into database choice to granteen support to high RPM volume and uptime rate.
+**CAP Theorem on the database choice:** DynamoDB offer Availabillity and Partition-Tolerance, while MySQL offer Availabillity and Consistence. The Availabillity attribute was a criteria into database choice to granteen support to high RPM volume and uptime rate.
+
+### Authentication
+![Achitecture authentication diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-authentication.png)
+AWS Cognito is a identity provider service that can help with users and user groups management. A HTTP Rest endpoint, running into a Lambda function can receive a username and password request and return a JWT token. So the requests into shortUrl, updateUrl and usageMetrics endpoints can be private.
+With this approach the shorten url can have a `userId` attribute and only owner of shorten URL can update that and see usage metrics.
 
 ### Usage Metrics (business metrics)
 ![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-async-usage-metrics.png)
@@ -45,5 +46,6 @@ When a shortened URL is accessed, the resolveUrl endpoint publish a new message 
 A specific endpoint can be used to serve per time clicks for each shortened URL.
 
 ### Monitoring and Observability
+![Achitecture observability diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-observability.png)
 Grafana is a monitoring platform can serve application usage dashboards (like Requests, Errors Ratio, Cache Memory) and can monitoring alerts that can help to fast act when erros or downtimes occours. Grafana can uses CloudWatch as datasource, so is not necessary a complex achitecture to run these platform.
 A single EC2 instance with installation of Grafana is just we need to start monitoring.
