@@ -65,7 +65,7 @@ A specific endpoint can be used to serve per time clicks for each shortened URL.
 Grafana is a monitoring platform can serve application usage dashboards (like Requests, Errors Ratio, Cache Memory) and can monitoring alerts that can help to fast act when erros or downtimes occours. Grafana can uses CloudWatch as datasource, so is not necessary a complex achitecture to run these platform.
 A single EC2 instance with installation of Grafana is just we need to start monitoring.
 
-## Implantation
+## Implemenntation
 ![Achitecture overview diagram](https://raw.githubusercontent.com/alessandrorods/url-shortener/main/docs/assets/serverless-architecture-diagram.-implanted-resources.png)
 
 For demo purposes part of theese architecture was really implanted and will be available for use.
