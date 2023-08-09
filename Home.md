@@ -1,30 +1,49 @@
 The URL Shortener is a REST API designed to support high RPM volume with a serverless based architecture. On these documentation we will see all details about these architecture.
 
+## See Also
+- [Streess Test Results](#)
+- [Cost Estimative](https://calculator.aws/#/estimate?id=dae3a7b74994984871472f090cddce8c994e22c5)
+- [API Documentation](#)
+
 ## Overview
 ![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram.png)
-The entry-point of these architecture is 
-
 All achitecture was designed based on AWS cloud.
 
 ### Lambdas
-As funções AWS Lambda são capazes de suportar um alto número de requisições a um custo muito baixo.
+The entry-point of these architecture is a API Gateway with Lambda functions running HTTP Rest API endpoints.
 
-A desvantagem é que em grandes aplicações o gerenciamento desses recursos na AWS pode ser complexo, já que cada endpoint da aplicação equivale a uma função Lambda, porém o uso do framework Serverless abstrai essa complexidade através do comando CLI para deploy.
+The application have 5 main HTTP endpoints:
+- shortUrl: generate a short URL for a destination
+- resolveUrl: redirect the short URL to destination
+- updateUrl: update a shorted URL changing destination and enabling or disabling
+- auth *(not implemented)*: to authentication and get JWT token
+- usage-metrics *(not implemented)*: serve usage business metrics (as timeseries data with number of clicks per time)
 
-**Alternativas**
-Em alternativa à AWS Lambda, poderia ser utilizados vários outros recursos da AWS:
-- **Cluster EC2 com Auto-Scalling Group**:
-  - Uma alternativa às funções Lambda da AWS poderia ser o uso de máquinas virtuais EC2 da AWS,
+A additional Lambda function also exists to consume asynchronous business metrics (like link clicks) and put into database.
 
-- **AWS ECS (Elastic Container Service)**:
-  - A conteinerização da aplicação também pode ser uma boa opção, a AWS ofere o ECS que é um serviço de orquestração de contêineres com auto scalling e 
+### Database and Caching
+DynamoDB is a AWS database managed service extremelly scalable and robust that can support milliions of requests, working with concurrency and scalling easily. The database store a serialized JSON payload into a Key-Value dataset and the Short Id generate from the API is used as Key. This approach can optimize consulting and fast retrieve the destination URL data.
 
-### Banco de Dados
-DynamoDB é um serviço de banco de dados gerenciado que oferece suporte a altos números de requisições por minuto, com escalabilidade horizontal... 
+Upfront the DynamoDB have a Cache running a REDIS cluster with AWS ElastiCache service.
+REDIS is a in-memory Key-Value database and can retrieve data with a very low latency.
 
-### Cache
-REDIS...
-*TTL 1h*
+**High Cost Preventing**
+REDIS is a very expensive recurse, so is extremely important set a TTL (time-to-leave) policy to remove data from the memory after determined time.
+These application uses *last-used* policy to keep in cache only URLs that will be created, updated or used in the last 1 hour.
 
-### Observabilidade
-CloudWatch + Grafana rodando em uma instância EC2
+**DynamoDB Alternative**
+In alternative to DynamoDB a relational database running into a RDS Aurora instance was be a good option to use. RDS Aurora can horizontal scale database deploying new read replicas and managing overload.
+The Short Id generate for the URL can be used as `PRIMARY KEY` into a relational database and a `INDEX` into ShortId column can help to retrieve the URL data very fast.
+
+**CAP Theorem on the database choice**
+DynamoDB offer Availabillity and Partition-Tolerance, while MySQL offer Availabillity and Consistence. The Availabillity attribute was a criteria into database choice to granteen support to high RPM volume and uptime rate.
+
+### Usage Metrics (business metrics)
+![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-async-usage-metrics.png)
+These architecture was designed to collect clicks metrics from each redirect made and store it into a MySQL database. 
+When a shortened URL is accessed, the resolveUrl endpoint publish a new message to a SQS topic with the short-id of URL and timestamp, a Lambda function is activated with Lambda-Trigger to consume these message and save into database.
+A specific endpoint can be used to serve per time clicks for each shortened URL.
+
+### Monitoring and Observability
+Grafana is a monitoring platform can serve application usage dashboards (like Requests, Errors Ratio, Cache Memory) and can monitoring alerts that can help to fast act when erros or downtimes occours. Grafana can uses CloudWatch as datasource, so is not necessary a complex achitecture to run these platform.
+A single EC2 instance with installation of Grafana is just we need to start monitoring.
