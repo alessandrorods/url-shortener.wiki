@@ -36,16 +36,19 @@ The Short Id generate for the URL can be used as `PRIMARY KEY` into a relational
 
 ### Authentication
 ![Achitecture authentication diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-authentication.png)
+
 AWS Cognito is a identity provider service that can help with users and user groups management. A HTTP Rest endpoint, running into a Lambda function can receive a username and password request and return a JWT token. So the requests into shortUrl, updateUrl and usageMetrics endpoints can be private.
 With this approach the shorten url can have a `userId` attribute and only owner of shorten URL can update that and see usage metrics.
 
 ### Usage Metrics (business metrics)
 ![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-async-usage-metrics.png)
+
 These architecture was designed to collect clicks metrics from each redirect made and store it into a MySQL database. 
 When a shortened URL is accessed, the resolveUrl endpoint publish a new message to a SQS topic with the short-id of URL and timestamp, a Lambda function is activated with Lambda-Trigger to consume these message and save into database.
 A specific endpoint can be used to serve per time clicks for each shortened URL.
 
 ### Monitoring and Observability
 ![Achitecture observability diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-observability.png)
+
 Grafana is a monitoring platform can serve application usage dashboards (like Requests, Errors Ratio, Cache Memory) and can monitoring alerts that can help to fast act when erros or downtimes occours. Grafana can uses CloudWatch as datasource, so is not necessary a complex achitecture to run these platform.
 A single EC2 instance with installation of Grafana is just we need to start monitoring.
