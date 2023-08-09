@@ -66,7 +66,7 @@ Grafana is a monitoring platform can serve application usage dashboards (like Re
 A single EC2 instance with installation of Grafana is just we need to start monitoring.
 
 ## Implantation
-![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-implanted-resources.png)
+![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/assets/serverless-architecture-diagram.-implanted-resources.png)
 For demo purposes part of theese architecture was really implanted and will be available for use.
 - Endpoint to short a URL
 - Endpoint to resolve and redirect a shortened URL
