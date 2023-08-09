@@ -64,3 +64,12 @@ A specific endpoint can be used to serve per time clicks for each shortened URL.
 
 Grafana is a monitoring platform can serve application usage dashboards (like Requests, Errors Ratio, Cache Memory) and can monitoring alerts that can help to fast act when erros or downtimes occours. Grafana can uses CloudWatch as datasource, so is not necessary a complex achitecture to run these platform.
 A single EC2 instance with installation of Grafana is just we need to start monitoring.
+
+## Implantation
+![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-resources.png)
+For demo purposes part of theese architecture was really implanted and will be available for use.
+- Endpoint to short a URL
+- Endpoint to resolve and redirect a shortened URL
+- Cache and Database
+
+See [API Documentation](https://app.swaggerhub.com/apis-docs/ALESSANDRO72/shortener-url-docs/1.0.0) to know how to invoke the endpoints
