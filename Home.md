@@ -3,7 +3,7 @@ The URL Shortener is a REST API designed to support high RPM volume with a serve
 ## See Also
 - [Streess Test Results](#)
 - [Cost Estimative](https://calculator.aws/#/estimate?id=dae3a7b74994984871472f090cddce8c994e22c5)
-- [API Documentation](#)
+- [API Documentation](https://app.swaggerhub.com/apis-docs/ALESSANDRO72/shortener-url-docs/1.0.0)
 
 ## Overview
 ![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram.png)
