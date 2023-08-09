@@ -2,7 +2,7 @@
 
 A StressTest will be performed in the current API implantation using Locust and the results.
 ## See also
-- [Full Stress Test Report](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/stress-test-report.html)
+- [Full Stress Test Report](https://htmlpreview.github.io/?https://github.com/alessandrorods/url-shortener/blob/main/docs/stress-test-report.html)
 
 # Test definitions
 - [Locust](https://locust.io/) was used to make test
