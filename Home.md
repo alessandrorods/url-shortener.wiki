@@ -23,7 +23,14 @@ A additional Lambda function also exists to consume asynchronous business metric
 
 **Lambda Alternative**
 
-For lambda alternative a EC2 cluster with auto-scalling can be a good option.
+A alternative to serverless approach is the use of a EC2 cluster with auto-scalling running the application. Is these case we need use a Load Balancer to distribute the requests into replicas.
+The architecture to this solution is below:
+![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram.png)
+
+The main change is the change of Lambdas to EC2 Cluster.
+
+Also be used a container solution like Kubernetes or AWS ECS.
+
 
 ### Database and Caching
 DynamoDB is a AWS database managed service extremelly scalable and robust that can support milliions of requests, working with concurrency and scalling easily. The database store a serialized JSON payload into a Key-Value dataset and the Short Id generate from the API is used as Key. This approach can optimize consulting and fast retrieve the destination URL data.
