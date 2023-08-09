@@ -25,10 +25,9 @@ A additional Lambda function also exists to consume asynchronous business metric
 
 A alternative to serverless approach is the use of a EC2 cluster with auto-scalling running the application. Is these case we need use a Load Balancer to distribute the requests into replicas.
 The architecture to this solution is below:
-![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram.png)
+![Achitecture overview diagram](https://github.com/alessandrorods/meli-shortener-api/blob/main/docs/assets/serverless-architecture-diagram-hosted.png)
 
 The main change is the change of Lambdas to EC2 Cluster.
-
 Also be used a container solution like Kubernetes or AWS ECS.
 
 
